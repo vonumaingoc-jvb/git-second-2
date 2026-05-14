@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Skeleton landing page HTML với header, hero, sections, footer và form có label, input, semantic tags, accessibility cơ bản."
+    />
+    <title>HTML Landing Skeleton</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+
+    <header class="site-header">
+      <nav class="nav" aria-label="Điều hướng chính">
+        <a class="brand" href="#" aria-label="HTML Skeleton home">
+          HTML Skeleton
+        </a>
+
+        <ul class="nav-list">
+          <li><a href="#features">Nội dung</a></li>
+          <li><a href="#lesson">Bài học</a></li>
+          <li><a href="#contact">Đăng ký</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <p class="eyebrow">Sau khi học HTML cơ bản</p>
+          <h1 id="hero-title">Dựng skeleton landing page bằng semantic HTML</h1>
+          <p class="hero-text">
+            Trang mẫu này minh họa cách mô tả cấu trúc nội dung bằng header,
+            nav, main, section, article, aside, footer và form dễ truy cập.
+          </p>
+          <div class="hero-actions" aria-label="Hành động chính">
+            <a class="button primary" href="#contact">Thử form</a>
+            <a class="button secondary" href="#features">Xem cấu trúc</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section" aria-labelledby="features-title">
+        <div class="section-header">
+          <p class="eyebrow">Semantic tags</p>
+          <h2 id="features-title">Các khối chính của một landing page</h2>
+          <p>
+            Mỗi phần có ý nghĩa riêng, giúp trình duyệt, công cụ tìm kiếm và
+            công nghệ hỗ trợ hiểu trang tốt hơn.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <h3>&lt;header&gt;</h3>
+            <p>Chứa logo, tên site, điều hướng hoặc phần mở đầu của trang.</p>
+          </article>
+
+          <article class="card">
+            <h3>&lt;main&gt;</h3>
+            <p>Chứa nội dung chính, chỉ nên có một thẻ main trên mỗi trang.</p>
+          </article>
+
+          <article class="card">
+            <h3>&lt;section&gt;</h3>
+            <p>Nhóm nội dung cùng chủ đề, thường có heading riêng.</p>
+          </article>
+
+          <article class="card">
+            <h3>&lt;footer&gt;</h3>
+            <p>Chứa thông tin cuối trang như liên hệ, bản quyền, liên kết phụ.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="lesson" class="section split" aria-labelledby="lesson-title">
+        <div>
+          <p class="eyebrow">Accessibility cơ bản</p>
+          <h2 id="lesson-title">Viết HTML để người dùng dễ tiếp cận hơn</h2>
+          <p>
+            Accessibility bắt đầu từ HTML đúng nghĩa: heading theo thứ tự, link
+            có nội dung rõ ràng, form có label, ảnh có alt khi cần và focus
+            state có thể nhìn thấy.
+          </p>
+        </div>
+
+        <aside class="note" aria-labelledby="note-title">
+          <h3 id="note-title">Checklist nhanh</h3>
+          <ul>
+            <li>Dùng đúng heading: h1, h2, h3.</li>
+            <li>Mỗi input có label liên kết bằng for và id.</li>
+            <li>Nút bấm mô tả đúng hành động.</li>
+            <li>Không chỉ dùng màu sắc để truyền đạt ý nghĩa.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <section id="contact" class="section form-section" aria-labelledby="form-title">
+        <div class="section-header">
+          <p class="eyebrow">Form, input, label</p>
+          <h2 id="form-title">Form đăng ký học thử</h2>
+          <p>
+            Form mẫu dùng label rõ ràng, required, fieldset và thông báo hỗ trợ
+            để người dùng hiểu cần nhập gì.
+          </p>
+        </div>
+
+        <form class="contact-form" action="#" method="post">
+          <fieldset>
+            <legend>Thông tin cá nhân</legend>
+
+            <div class="form-row">
+              <label for="full-name">Họ và tên</label>
+              <input
+                id="full-name"
+                name="full-name"
+                type="text"
+                autocomplete="name"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <label for="email">Email</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+              />
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Mục tiêu học</legend>
+
+            <div class="form-row">
+              <label for="goal">Bạn muốn luyện phần nào?</label>
+              <select id="goal" name="goal" required>
+                <option value="">Chọn một mục tiêu</option>
+                <option value="semantic-html">Semantic HTML</option>
+                <option value="forms">Form và input</option>
+                <option value="accessibility">Accessibility cơ bản</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label for="message">Ghi chú thêm</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                aria-describedby="message-help"
+              ></textarea>
+              <p id="message-help" class="help-text">
+                Có thể để trống nếu bạn chưa có câu hỏi cụ thể.
+              </p>
+            </div>
+          </fieldset>
+
+          <label class="checkbox-row" for="agree">
+            <input id="agree" name="agree" type="checkbox" required />
+            <span>Tôi đồng ý nhận thông tin học tập qua email.</span>
+          </label>
+
+          <button class="button primary" type="submit">Gửi đăng ký</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 HTML Skeleton. Dùng để luyện cấu trúc landing page.</p>
+      <nav aria-label="Liên kết phụ">
+        <a href="#main-content">Lên đầu trang</a>
+      </nav>
+    </footer>
+  </body>
+</html> 
+<!-- 
+Thư mục đang làm việc --------------- Staging area ------------------ Commited
+index.html
+styles.css
+-->
