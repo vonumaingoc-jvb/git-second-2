@@ -5,7 +5,7 @@
 }
 
 .logo {
-    width: 110px;
-    height: auto;
-    object-fit: contain;
+  width: 120px; /* Tăng/giảm tùy ý */
+  height: auto;
+  object-fit: contain;
 }
