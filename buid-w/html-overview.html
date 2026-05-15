@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kiến Tạo Không Gian - Nâng Tầm Đẳng Cấp Sống</title>
+
+  <!--
+    ==============================
+    PHẦN CSS
+    ==============================
+    CSS dùng để trang trí giao diện:
+    - Màu sắc
+    - Bố cục
+    - Khoảng cách
+    - Kích thước chữ
+    - Responsive cho điện thoại
+  -->
+  <style>
+    /* Reset cơ bản: giúp trình duyệt hiển thị đồng đều hơn */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: #222;
+      background-color: #f7f4ef;
+    }
+
+    /* Container giúp nội dung không bị sát mép màn hình */
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ==============================
+       HEADER
+       ============================== */
+    .header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #ddd;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #8b5e3c;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: #333;
+      margin-left: 24px;
+      font-weight: 500;
+    }
+
+    .nav a:hover {
+      color: #8b5e3c;
+    }
+
+    /* ==============================
+       HERO SECTION
+       ============================== */
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 120px 0;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      max-width: 700px;
+      margin: 0 auto 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #8b5e3c;
+      color: white;
+      padding: 14px 28px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .btn:hover {
+      background-color: #6f4628;
+    }
+
+    /* ==============================
+       SECTION CHUNG
+       ============================== */
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 34px;
+      margin-bottom: 16px;
+      color: #2c2c2c;
+    }
+
+    .section-desc {
+      text-align: center;
+      max-width: 750px;
+      margin: 0 auto 45px;
+      color: #666;
+    }
+
+    /* ==============================
+       ABOUT SECTION
+       ============================== */
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about-content img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    .about-content h3 {
+      font-size: 28px;
+      margin-bottom: 16px;
+      color: #8b5e3c;
+    }
+
+    /* ==============================
+       SERVICES SECTION
+       ============================== */
+    .services {
+      background-color: #ffffff;
+    }
+
+    .service-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background-color: #f7f4ef;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid #e0d8cf;
+    }
+
+    .service-card h3 {
+      margin-bottom: 12px;
+      color: #8b5e3c;
+    }
+
+    /* ==============================
+       PROJECT SECTION
+       ============================== */
+    .project-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      background-color: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .project-card div {
+      padding: 20px;
+    }
+
+    .project-card h3 {
+      color: #8b5e3c;
+      margin-bottom: 8px;
+    }
+
+    /* ==============================
+       CONTACT FORM
+       ============================== */
+    .contact {
+      background-color: #ffffff;
+    }
+
+    .contact-form {
+      max-width: 650px;
+      margin: 0 auto;
+      background-color: #f7f4ef;
+      padding: 35px;
+      border-radius: 12px;
+      border: 1px solid #e0d8cf;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    .form-group textarea {
+      height: 120px;
+      resize: vertical;
+    }
+
+    .contact-form button {
+      width: 100%;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    /* ==============================
+       FOOTER
+       ============================== */
+    .footer {
+      background-color: #2c2c2c;
+      color: white;
+      padding: 35px 0;
+      text-align: center;
+    }
+
+    .footer p {
+      color: #ddd;
+    }
+
+    /* ==============================
+       RESPONSIVE
+       ==============================
+       Khi màn hình nhỏ hơn 768px:
+       - Menu xuống dòng
+       - Section chia 1 cột
+       - Hero chữ nhỏ hơn
+    */
+    @media (max-width: 768px) {
+      .header-inner {
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .nav a {
+        margin: 0 8px;
+        font-size: 14px;
+      }
+
+      .hero {
+        padding: 80px 0;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .hero p {
+        font-size: 17px;
+      }
+
+      .about-content,
+      .service-list,
+      .project-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!--
+    ==============================
+    HEADER
+    ==============================
+    Header gồm:
+    - Logo / tên thương hiệu
+    - Menu điều hướng
+  -->
+<header class="header">
+    <div class="container header-inner">
+        <img src="den-logo.png" alt="Logo Không Gian Sống" class="logo" />
+    <style>
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            width: 100px;   /* chỉnh kích thước logo */
+            height: auto;
+            object-fit: contain;
+        }
+    </style>
+        <nav class="nav">
+            <a href="#about">Giới thiệu</a>
+            <a href="#services">Dịch vụ</a>
+            <a href="#projects">Dự án</a>
+            <a href="#contact">Liên hệ</a>
+        </nav>
+    </div>
+</header>
+
+  <!--
+    ==============================
+    HERO
+    ==============================
+    Hero là phần đầu tiên người dùng nhìn thấy.
+    Thường có:
+    - Tiêu đề lớn
+    - Mô tả ngắn
+    - Nút kêu gọi hành động
+  -->
+  <section class="hero">
+    <div class="container">
+      <h1>Kiến Tạo Không Gian</h1>
+         <h1>NÂNG TẦM ĐẲNG CẤP SỐNG</h1>
+      <p>Nâng tầm đẳng cấp sống bằng những giải pháp thiết kế tinh tế, hiện đại và phù hợp với phong cách riêng của bạn.</p>
+      <a href="#contact" class="btn">Nhận tư vấn ngay</a>
+    </div>
+  </section>
+
+  <!--
+    ==============================
+    ABOUT SECTION
+    ==============================
+    Phần giới thiệu thương hiệu/doanh nghiệp.
+  -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="section-title">Cơ Bản Về Kiến Tạo Không Gian</h2>
+      <p class="section-desc">
+        Kiến tạo không gian không chỉ là sắp xếp nội thất, mà còn là quá trình tạo nên một môi trường sống tiện nghi, thẩm mỹ và phản ánh cá tính của gia chủ.
+      </p>
+
+      <div class="about-content">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="Không gian nội thất hiện đại" />
+
+        <div>
+          <h3>Nâng Tầm Đẳng Cấp Sống</h3>
+          <p>
+            Một không gian sống đẹp giúp cải thiện chất lượng cuộc sống, mang lại cảm giác thư giãn, thoải mái và truyền cảm hứng mỗi ngày.
+          </p>
+          <p>
+            Chúng tôi tập trung vào sự hài hòa giữa công năng, thẩm mỹ, ánh sáng, màu sắc và chất liệu để tạo nên không gian phù hợp nhất cho từng khách hàng.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--
+    ==============================
+    SERVICES SECTION
+    ==============================
+    Phần này giới thiệu các dịch vụ chính.
+  -->
+  <section id="services" class="section services">
+    <div class="container">
+      <h2 class="section-title">Dịch Vụ Của Chúng Tôi</h2>
+      <p class="section-desc">
+        Cung cấp giải pháp thiết kế và thi công không gian sống từ ý tưởng ban đầu đến hoàn thiện thực tế.
+      </p>
+
+      <div class="service-list">
+        <div class="service-card">
+          <h3>Tư vấn thiết kế</h3>
+          <p>Phân tích nhu cầu, phong cách sống và đề xuất giải pháp không gian phù hợp.</p>
+        </div>
+
+        <div class="service-card">
+          <h3>Thiết kế nội thất</h3>
+          <p>Lên bản vẽ, bố trí công năng, màu sắc, ánh sáng và vật liệu cho từng khu vực.</p>
+        </div>
+
+        <div class="service-card">
+          <h3>Thi công hoàn thiện</h3>
+          <p>Triển khai thi công theo thiết kế, đảm bảo chất lượng, tiến độ và tính thẩm mỹ.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--
+    ==============================
+    PROJECT SECTION
+    ==============================
+    Phần này hiển thị các dự án mẫu.
+  -->
+  <section id="projects" class="section">
+    <div class="container">
+      <h2 class="section-title">Dự Án Tiêu Biểu</h2>
+      <p class="section-desc">
+        Một số phong cách không gian hiện đại, sang trọng và tối ưu công năng.
+      </p>
+
+      <div class="project-list">
+        <div class="project-card">
+          <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80" alt="Phòng khách hiện đại" />
+          <div>
+            <h3>Phòng khách hiện đại</h3>
+            <p>Không gian mở, ánh sáng tự nhiên và nội thất tối giản.</p>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80" alt="Phòng ngủ sang trọng" />
+          <div>
+            <h3>Phòng ngủ sang trọng</h3>
+            <p>Thiết kế ấm áp, tinh tế và tạo cảm giác thư giãn.</p>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80" alt="Không gian bếp tiện nghi" />
+          <div>
+            <h3>Bếp tiện nghi</h3>
+            <p>Bố trí khoa học, hiện đại và phù hợp sinh hoạt gia đình.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--
+    ==============================
+    CONTACT FORM
+    ==============================
+    Form cơ bản gồm:
+    - Họ tên
+    - Email
+    - Số điện thoại
+    - Nội dung cần tư vấn
+  -->
+  <section id="contact" class="section contact">
+    <div class="container">
+      <h2 class="section-title">Liên Hệ Tư Vấn</h2>
+      <p class="section-desc">
+        Điền thông tin bên dưới để nhận tư vấn giải pháp kiến tạo không gian phù hợp với nhu cầu của bạn.
+      </p>
+
+      <form class="contact-form">
+        <div class="form-group">
+          <label for="name">Họ và tên</label>
+          <input type="text" id="name" placeholder="Nhập họ và tên của bạn" />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="Nhập email của bạn" />
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Số điện thoại</label>
+          <input type="tel" id="phone" placeholder="Nhập số điện thoại" />
+        </div>
+
+        <div class="form-group">
+          <label for="message">Nội dung cần tư vấn</label>
+          <textarea id="message" placeholder="Ví dụ: Tôi muốn thiết kế phòng khách hiện đại..."></textarea>
+        </div>
+
+        <button type="submit" class="btn">Gửi thông tin</button>
+      </form>
+    </div>
+  </section>
+
+  <!--
+    ==============================
+    FOOTER
+    ==============================
+    Footer thường chứa:
+    - Tên thương hiệu
+    - Thông tin bản quyền
+    - Địa chỉ / liên hệ nếu có
+  -->
+  <footer class="footer">
+    <div class="container">
+      <h3>Không Gian Sống</h3>
+      <p>Kiến tạo không gian - Nâng tầm đẳng cấp sống</p>
+      <p>© 2026 Không Gian Sống. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
